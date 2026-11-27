@@ -4,214 +4,314 @@
 
 {% block content %}
 <style>
-    .page-container {
-        padding: 40px 24px;
-        max-width: 800px;
+    .usr-form-page {
+        padding: 36px 24px;
+        max-width: 780px;
         margin: 0 auto;
         width: 100%;
         box-sizing: border-box;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     }
 
-    .form-card {
+    .usr-form-card {
         background-color: #ffffff;
-        border: 1px solid #E2E8F0;
-        border-radius: 12px;
-        padding: 40px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+        border: 1px solid #f1f5f9;
+        border-radius: 14px;
+        padding: 36px 40px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
 
-    .header-info {
+    .usr-form-header {
         display: flex;
         align-items: center;
-        gap: 14px;
+        gap: 16px;
         margin-bottom: 28px;
-        padding-bottom: 20px;
-        border-bottom: 1px solid #E2E8F0;
+        padding-bottom: 22px;
+        border-bottom: 1px solid #f1f5f9;
     }
 
-    .header-icon {
-        font-size: 28px;
+    .usr-form-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background-color: #fff7ed;
+        color: #ff6b35;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
     }
 
-    .header-title {
+    .usr-form-title {
         font-size: 22px;
-        font-weight: 800;
-        color: #2D3748;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    .usr-form-subtitle {
+        font-size: 13.5px;
+        color: #94a3b8;
+        margin: 4px 0 0 0;
     }
 
     .alert-error {
-        background-color: #FFF5F5;
-        border: 1px solid #FEB2B2;
-        color: #C53030;
-        padding: 14px 18px;
+        background-color: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+        padding: 13px 16px;
         border-radius: 8px;
-        font-size: 14px;
+        font-size: 13.5px;
         font-weight: 600;
-        margin-bottom: 24px;
+        margin-bottom: 22px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
     }
 
-    .form-grid {
+    .usr-form-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 20px;
     }
 
-    .form-group {
-        margin-bottom: 24px;
+    .usr-form-group {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
     }
 
-    .form-group.full-width {
+    .usr-form-group.full-width {
         grid-column: span 2;
     }
 
-    .form-group label {
+    .usr-form-group label {
         display: block;
         font-size: 12px;
         font-weight: 700;
-        color: #718096;
+        color: #64748b;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
     }
 
-    .form-group input,
-    .form-group select {
+    .usr-form-group input,
+    .usr-form-group select {
         width: 100%;
-        padding: 14px 16px;
-        border: 1px solid #CBD5E1;
+        height: 46px;
+        padding: 0 15px;
+        border: 1px solid #cbd5e1;
         border-radius: 8px;
-        font-size: 15px;
+        font-size: 14.5px;
+        color: #1e293b;
         outline: none;
         box-sizing: border-box;
         background-color: #ffffff;
         transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .form-group input:focus,
-    .form-group select:focus {
-        border-color: #FF6B35;
-        box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.15);
+    /* Neutraliza fundo azulado do autopreenchimento do navegador */
+    .usr-form-group input:-webkit-autofill,
+    .usr-form-group input:-webkit-autofill:hover,
+    .usr-form-group input:-webkit-autofill:focus {
+        -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+        -webkit-text-fill-color: #1e293b !important;
+        transition: background-color 5000s ease-in-out 0s;
     }
 
-    .help-text {
-        font-size: 12px;
-        color: #64748B;
-        margin-top: 6px;
+    .usr-form-group input:focus,
+    .usr-form-group select:focus {
+        border-color: #ff6b35;
+        box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.14);
     }
 
-    .actions-container {
+    .usr-help-text {
+        font-size: 12.5px;
+        color: #64748b;
+        margin: 6px 0 0 0;
+    }
+
+    .usr-actions-container {
         display: flex;
         align-items: center;
         gap: 14px;
-        margin-top: 12px;
+        margin-top: 28px;
+        padding-top: 22px;
+        border-top: 1px solid #f1f5f9;
     }
 
-    .btn-salvar {
-        flex: 1;
-        padding: 14px;
-        background-color: #FF6B35;
+    .usr-btn-salvar {
+        flex: 1.5;
+        height: 46px;
+        padding: 0 24px;
+        background-color: #ff6b35;
         color: #ffffff;
         border: none;
         border-radius: 8px;
-        font-size: 15px;
+        font-size: 14.5px;
         font-weight: 700;
         cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
         transition: background-color 0.2s;
     }
 
-    .btn-salvar:hover {
-        background-color: #e55a2b;
+    .usr-btn-salvar:hover {
+        background-color: #e85a26;
     }
 
-    .btn-cancelar {
-        padding: 14px 28px;
-        background-color: #F1F5F9;
+    .usr-btn-cancelar {
+        flex: 1;
+        height: 46px;
+        padding: 0 24px;
+        background-color: #f1f5f9;
         color: #475569;
+        border: 1px solid #e2e8f0;
         text-decoration: none;
         border-radius: 8px;
-        font-size: 15px;
+        font-size: 14.5px;
         font-weight: 600;
-        text-align: center;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
         transition: background-color 0.2s;
     }
 
-    .btn-cancelar:hover {
-        background-color: #E2E8F0;
+    .usr-btn-cancelar:hover {
+        background-color: #e2e8f0;
+        color: #1e293b;
     }
 
-    .back-link {
+    .usr-back-link {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        margin-top: 24px;
-        color: #2D3748;
-        font-weight: 700;
-        font-size: 14px;
+        margin-top: 18px;
+        color: #334155;
+        font-weight: 600;
+        font-size: 13.5px;
         text-decoration: none;
+        transition: color 0.2s;
     }
 
-    .back-link:hover {
-        text-decoration: underline;
+    .usr-back-link:hover {
+        color: #ff6b35;
     }
 
-    @media (max-width: 640px) {
-        .form-grid {
-            grid-template-columns: 1fr;
+    /* ==========================================
+       RESPONSIVIDADE MOBILE
+    ========================================== */
+    @media (max-width: 768px) {
+        .usr-form-page {
+            padding: 20px 12px;
         }
-        .form-group.full-width {
+
+        .usr-form-card {
+            padding: 22px 18px;
+        }
+
+        .usr-form-header {
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            gap: 12px;
+        }
+
+        .usr-form-title {
+            font-size: 19px;
+        }
+
+        .usr-form-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .usr-form-group.full-width {
             grid-column: span 1;
+        }
+
+        .usr-form-group input,
+        .usr-form-group select {
+            height: 44px;
+            font-size: 14px;
+        }
+
+        .usr-actions-container {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+            margin-top: 22px;
+            padding-top: 18px;
+        }
+
+        .usr-btn-salvar,
+        .usr-btn-cancelar {
+            flex: none;
+            width: 100%;
+            height: 44px;
         }
     }
 </style>
 
-<div class="page-container">
+<div class="usr-form-page">
 
-    <div class="form-card">
-        <div class="header-info">
-            <span class="header-icon">👤</span>
-            <div class="header-title">
-                {% if editando %}Editar Usuário{% else %}Novo Usuário{% endif %}
+    <div class="usr-form-card">
+        <div class="usr-form-header">
+            <div class="usr-form-icon">
+                <i class="fa-solid {% if editando %}fa-user-pen{% else %}fa-user-plus{% endif %}"></i>
+            </div>
+            <div>
+                <h1 class="usr-form-title">
+                    {% if editando %}Editar Usuário{% else %}Novo Usuário{% endif %}
+                </h1>
+                <p class="usr-form-subtitle">
+                    {% if editando %}Atualize os dados e permissões de acesso do usuário{% else %}Preencha os dados abaixo para cadastrar um novo acesso{% endif %}
+                </p>
             </div>
         </div>
 
         {% if erro %}
         <div class="alert-error">
-            ⚠️ {{ erro }}
+            <i class="fa-solid fa-triangle-exclamation"></i> {{ erro }}
         </div>
         {% endif %}
 
         <form action="{% if editando %}/usuarios/{{ editando.id }}/editar{% else %}/usuarios/novo{% endif %}" method="post">
-            <div class="form-grid">
-                
+            <div class="usr-form-grid">
+
                 <!-- Nome -->
-                <div class="form-group full-width">
+                <div class="usr-form-group full-width">
                     <label for="nome">Nome Completo</label>
-                    <input 
-                        type="text" 
-                        id="nome" 
-                        name="nome" 
-                        placeholder="Ex: João Silva" 
-                        value="{% if editando %}{{ editando.nome }}{% elif valores %}{{ valores.nome }}{% endif %}" 
-                        required 
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Ex: João Silva"
+                        value="{% if editando %}{{ editando.nome }}{% elif valores %}{{ valores.nome }}{% endif %}"
+                        required
                         autofocus
                     >
                 </div>
 
                 <!-- Email -->
-                <div class="form-group">
+                <div class="usr-form-group">
                     <label for="email">E-mail</label>
-                    <input 
-                        type="email" 
-                        id="email" 
-                        name="email" 
-                        placeholder="exemplo@senai.br" 
-                        value="{% if editando %}{{ editando.email }}{% elif valores %}{{ valores.email }}{% endif %}" 
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="exemplo@senai.br"
+                        value="{% if editando %}{{ editando.email }}{% elif valores %}{{ valores.email }}{% endif %}"
                         required
                     >
                 </div>
 
                 <!-- Perfil / Role -->
-                <div class="form-group">
+                <div class="usr-form-group">
                     <label for="role">Perfil de Acesso</label>
                     <select id="role" name="role" required>
                         {% set current_role = editando.role if editando else (valores.role if valores else 'operador') %}
@@ -221,33 +321,34 @@
                 </div>
 
                 <!-- Senha -->
-                <div class="form-group full-width">
+                <div class="usr-form-group full-width">
                     <label for="senha">Senha</label>
-                    <input 
-                        type="password" 
-                        id="senha" 
-                        name="senha" 
-                        placeholder="{% if editando %}Deixe em branco para manter a senha atual{% else %}Digite a senha inicial{% endif %}" 
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        placeholder="{% if editando %}Deixe em branco para manter a senha atual{% else %}Digite a senha inicial{% endif %}"
                         {% if not editando %}required{% endif %}
                     >
                     {% if editando %}
-                    <p class="help-text">Preencha apenas se desejar alterar a senha deste usuário.</p>
+                    <p class="usr-help-text">Preencha apenas se desejar alterar a senha deste usuário.</p>
                     {% endif %}
                 </div>
 
             </div>
 
-            <div class="actions-container">
-                <button type="submit" class="btn-salvar">
+            <div class="usr-actions-container">
+                <button type="submit" class="usr-btn-salvar">
+                    <i class="fa-solid fa-check"></i>
                     {% if editando %}Salvar alterações{% else %}Criar usuário{% endif %}
                 </button>
-                <a href="/usuarios" class="btn-cancelar">Cancelar</a>
+                <a href="/usuarios" class="usr-btn-cancelar">Cancelar</a>
             </div>
         </form>
     </div>
 
-    <a href="/usuarios" class="back-link">
-        ← Voltar para a lista de usuários
+    <a href="/usuarios" class="usr-back-link">
+        <i class="fa-solid fa-arrow-left"></i> Voltar para a lista de usuários
     </a>
 
 </div>

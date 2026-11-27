@@ -1,95 +1,311 @@
+<style>
+    .prod-alert-error {
+        background-color: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+        padding: 13px 16px;
+        border-radius: 8px;
+        font-size: 13.5px;
+        font-weight: 600;
+        margin-bottom: 22px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .prod-fields-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .prod-fields-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .prod-field-group {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+    }
+
+    .prod-field-group label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+    }
+
+    .prod-input,
+    .prod-select {
+        width: 100%;
+        height: 46px;
+        padding: 0 15px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 14.5px;
+        color: #1e293b;
+        outline: none;
+        box-sizing: border-box;
+        background-color: #ffffff;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .prod-input:focus,
+    .prod-select:focus {
+        border-color: #ff6b35;
+        box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.14);
+    }
+
+    .prod-file-input {
+        width: 100%;
+        padding: 9px 12px;
+        border: 1px dashed #cbd5e1;
+        border-radius: 8px;
+        font-size: 13.5px;
+        color: #475569;
+        background-color: #f8fafc;
+        box-sizing: border-box;
+        cursor: pointer;
+        transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .prod-file-input:hover {
+        border-color: #ff6b35;
+        background-color: #fff7ed;
+    }
+
+    .prod-img-preview-box {
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+    }
+
+    .prod-img-preview-box img {
+        width: 64px;
+        height: 64px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 1px solid #cbd5e1;
+        flex-shrink: 0;
+    }
+
+    .prod-actions-bar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 28px;
+        padding-top: 22px;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    .prod-btn-submit {
+        flex: 1.5;
+        height: 46px;
+        padding: 0 24px;
+        background-color: #ff6b35;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        font-size: 14.5px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: background-color 0.2s;
+    }
+
+    .prod-btn-submit:hover {
+        background-color: #e85a26;
+    }
+
+    .prod-btn-cancel {
+        flex: 1;
+        height: 46px;
+        padding: 0 24px;
+        background-color: #f1f5f9;
+        color: #475569;
+        border: 1px solid #e2e8f0;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 14.5px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        transition: background-color 0.2s;
+    }
+
+    .prod-btn-cancel:hover {
+        background-color: #e2e8f0;
+        color: #1e293b;
+    }
+
+    @media (max-width: 768px) {
+        .prod-fields-stack {
+            gap: 16px;
+        }
+
+        .prod-fields-row {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .prod-input,
+        .prod-select {
+            height: 44px;
+            font-size: 14px;
+        }
+
+        .prod-actions-bar {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+            margin-top: 22px;
+            padding-top: 18px;
+        }
+
+        .prod-btn-submit,
+        .prod-btn-cancel {
+            flex: none;
+            width: 100%;
+            height: 44px;
+        }
+    }
+</style>
+
 {% if erro %}
-    <div style="background-color: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-weight: 500;">
-        <i class="fa-solid fa-triangle-exclamation" style="margin-right: 8px;"></i> {{ erro }}
+    <div class="prod-alert-error">
+        <i class="fa-solid fa-triangle-exclamation"></i> {{ erro }}
     </div>
 {% endif %}
 
 <form action="{{ '/produtos/' + editando.id|string + '/editar' if editando else '/produtos/novo' }}"
       method="post"
-      enctype="multipart/form-data"
-      style="display: flex; flex-direction: column; gap: 20px;">
+      enctype="multipart/form-data">
 
-    <!-- Campo Nome -->
-    <div style="display: flex; flex-direction: column; gap: 6px;">
-        <label style="font-weight: 600; color: #334155; font-size: 0.9rem;">Nome do Produto:</label>
-        <input type="text"
-               name="nome"
-               class="input-control"
-               placeholder="Ex: Camiseta Universitária"
-               value="{{ editando.nome if editando else (valores.nome if valores else '') }}"
-               required>
-    </div>
-
-    <!-- Linha Preço e Estoque -->
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-            <label style="font-weight: 600; color: #334155; font-size: 0.9rem;">Preço (R$):</label>
-            <input type="number"
-                   name="preco"
-                   step="0.01"
-                   min="0"
-                   class="input-control"
-                   placeholder="0,00"
-                   value="{{ editando.preco if editando else (valores.preco if valores else '0.00') }}"
+    <div class="prod-fields-stack">
+        <!-- Campo Nome -->
+        <div class="prod-field-group">
+            <label for="nome">Nome do Produto</label>
+            <input type="text"
+                   id="nome"
+                   name="nome"
+                   class="prod-input"
+                   placeholder="Ex: Camiseta Universitária"
+                   value="{{ editando.nome if editando else (valores.nome if valores else '') }}"
                    required>
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-            <label style="font-weight: 600; color: #334155; font-size: 0.9rem;">Estoque Atual:</label>
-            <input type="number"
-                   name="estoque_atual"
-                   min="0"
-                   class="input-control"
-                   placeholder="0"
-                   value="{{ editando.estoque_atual if editando else (valores.estoque_atual if valores else '0') }}"
-                   required>
-        </div>
-    </div>
-
-    <!-- Categoria -->
-    <div style="display: flex; flex-direction: column; gap: 6px;">
-        <label style="font-weight: 600; color: #334155; font-size: 0.9rem;">Categoria:</label>
-        <select name="categoria_id" class="select-control" style="width: 100%;">
-            <option value="0">Sem categoria</option>
-            {% for c in categorias %}
-                <option value="{{ c.id }}"
-                    {{ 'selected' if (editando and editando.categoria_id == c.id) or (valores and valores.categoria_id == c.id) else '' }}>
-                    {{ c.nome }}
-                </option>
-            {% endfor %}
-        </select>
-    </div>
-
-    <!-- Upload de Imagem -->
-    <div style="display: flex; flex-direction: column; gap: 6px;">
-        <label style="font-weight: 600; color: #334155; font-size: 0.9rem;">
-            {{ "Nova Imagem (deixe vazio para manter a atual):" if editando else "Imagem do Produto:" }}
-        </label>
-        
-        {% if editando and editando.imagem_path %}
-            <div style="margin-bottom: 8px; display: flex; align-items: center; gap: 12px;">
-                <img src="/static/{{ editando.imagem_path }}"
-                     alt="{{ editando.nome }}"
-                     style="width: 70px; height: 70px; border-radius: 8px; object-fit: cover; border: 1px solid #e2e8f0;">
-                <span style="font-size: 0.85rem; color: #64748b;">Imagem cadastrada atualmente</span>
+        <!-- Linha Preço e Estoque -->
+        <div class="prod-fields-row">
+            <div class="prod-field-group">
+                <label for="preco">Preço (R$)</label>
+                <input type="number"
+                       id="preco"
+                       name="preco"
+                       step="0.01"
+                       min="0"
+                       class="prod-input"
+                       placeholder="0,00"
+                       value="{{ editando.preco if editando else (valores.preco if valores else '0.00') }}"
+                       required>
             </div>
-        {% endif %}
 
-        <input type="file"
-               name="imagem"
-               accept=".jpg,.jpeg,.png,.webp"
-               class="input-control"
-               style="padding: 8px;">
+            <div class="prod-field-group">
+                <label for="estoque_atual">Estoque Atual</label>
+                <input type="number"
+                       id="estoque_atual"
+                       name="estoque_atual"
+                       min="0"
+                       class="prod-input"
+                       placeholder="0"
+                       value="{{ editando.estoque_atual if editando else (valores.estoque_atual if valores else '0') }}"
+                       required>
+            </div>
+        </div>
+
+        <!-- Categoria -->
+        <div class="prod-field-group">
+            <label for="categoria_id">Categoria</label>
+            <select id="categoria_id" name="categoria_id" class="prod-select">
+                <option value="0">Sem categoria</option>
+                {% for c in categorias %}
+                    <option value="{{ c.id }}"
+                        {{ 'selected' if (editando and editando.categoria_id == c.id) or (valores and valores.categoria_id == c.id) else '' }}>
+                        {{ c.nome }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Upload de Imagem -->
+        <div class="prod-field-group">
+            <label for="imagem">
+                {{ "Nova Imagem (deixe vazio para manter a atual)" if editando else "Imagem do Produto" }}
+            </label>
+
+            <input type="file"
+                   id="imagem"
+                   name="imagem"
+                   accept=".jpg,.jpeg,.png,.webp"
+                   class="prod-file-input"
+                   onchange="previewImagemProduto(event)">
+
+            {% if editando and editando.imagem_path %}
+                <div id="boxPreviewProduto" class="prod-img-preview-box">
+                    <img id="imgPreviewProduto" src="/static/{{ editando.imagem_path }}" alt="{{ editando.nome }}">
+                    <span id="textoPreviewProduto" style="font-size: 13px; color: #64748b;">Imagem cadastrada atualmente</span>
+                </div>
+            {% else %}
+                <div id="boxPreviewProduto" class="prod-img-preview-box" style="display: none;">
+                    <img id="imgPreviewProduto" src="" alt="Prévia da imagem">
+                    <span id="textoPreviewProduto" style="font-size: 13px; color: #64748b;">Prévia da imagem selecionada</span>
+                </div>
+            {% endif %}
+        </div>
     </div>
 
     <!-- Botões de Ação -->
-    <div style="display: flex; align-items: center; gap: 12px; margin-top: 10px;">
-        <button type="submit" class="btn-primary" style="cursor: pointer; border: none;">
+    <div class="prod-actions-bar">
+        <button type="submit" class="prod-btn-submit">
             <i class="fa-solid fa-check"></i> {{ "Salvar alterações" if editando else "Criar produto" }}
         </button>
-        <a href="/produtos" class="btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center;">
+        <a href="/produtos" class="prod-btn-cancel">
             Cancelar
         </a>
     </div>
 
 </form>
+
+<script>
+    function previewImagemProduto(event) {
+        const input = event.target;
+        const box = document.getElementById('boxPreviewProduto');
+        const img = document.getElementById('imgPreviewProduto');
+        const texto = document.getElementById('textoPreviewProduto');
+
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                img.src = e.target.result;
+                texto.textContent = 'Nova imagem selecionada: ' + input.files[0].name;
+                box.style.display = 'flex';
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>
