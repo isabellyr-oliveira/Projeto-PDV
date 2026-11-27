@@ -11,72 +11,431 @@
     
     <!-- CSS Global -->
     <link rel="stylesheet" href="{{ url_for('static', path='CSS/style.css') }}">
+
+    <style>
+        /* =========================================================
+           HEADER E MENU HAMBÚRGUER RESPONSIVO (DESKTOP INTACTO)
+           ========================================================= */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            height: 60px;
+            background-color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .header-nav a {
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover {
+            color: #ff6b00;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-logout {
+            text-decoration: none;
+            color: #dc2626;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            transition: background-color 0.2s;
+        }
+
+        .btn-logout:hover {
+            background-color: #fee2e2;
+        }
+
+        /* Botão Hambúrguer (escondido no Desktop) */
+        .btn-hamburger {
+            display: none;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #ff6b00;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .btn-hamburger:hover {
+            background: #ff6b00;
+            color: #ffffff;
+        }
+
+        /* Overlay escuro ao abrir menu no mobile */
+        .mobile-nav-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            z-index: 1090;
+            backdrop-filter: blur(2px);
+        }
+
+        .mobile-nav-overlay.ativo {
+            display: block;
+        }
+
+        /* Gaveta Lateral Mobile (Drawer) */
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 280px;
+            max-width: 82vw;
+            height: 100vh;
+            background: #ffffff;
+            z-index: 1100;
+            box-shadow: -8px 0 25px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            transition: right 0.28s ease;
+        }
+
+        .mobile-drawer.aberto {
+            right: 0;
+        }
+
+        .mobile-drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .mobile-drawer-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 15px;
+        }
+
+        .mobile-drawer-user i {
+            color: #ff6b00;
+            font-size: 20px;
+        }
+
+        .btn-close-drawer {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #64748b;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-drawer-links {
+            display: flex;
+            flex-direction: column;
+            padding: 14px;
+            gap: 6px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .mobile-drawer-links a {
+            text-decoration: none;
+            color: #334155;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 12px 14px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .mobile-drawer-links a i {
+            color: #ff6b00;
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .mobile-drawer-links a:hover,
+        .mobile-drawer-links a:active {
+            background: #fff7ed;
+            color: #ff6b00;
+        }
+
+        .mobile-drawer-footer {
+            padding: 16px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .mobile-drawer-footer a {
+            width: 100%;
+            justify-content: center;
+            padding: 11px;
+            box-sizing: border-box;
+        }
+
+        /* =========================================================
+           RESPONSIVIDADE MOBILE: MENU + TABELAS EM CARDS SEM SCROLL
+           ========================================================= */
+        @media (max-width: 1024px) {
+            .app-header {
+                padding: 0 18px !important;
+            }
+
+            .header-nav,
+            .header-actions {
+                display: none !important;
+            }
+
+            .btn-hamburger {
+                display: flex !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Remove qualquer scroll horizontal forçado nos containers de tabela */
+            .table-responsive,
+            .table-container,
+            .card-table {
+                overflow-x: visible !important;
+                width: 100% !important;
+            }
+
+            /* Transforma todas as tabelas do sistema em Cards Verticais no celular */
+            table {
+                display: block !important;
+                width: 100% !important;
+                border-collapse: separate !important;
+                background: transparent !important;
+            }
+
+            table thead {
+                display: none !important;
+            }
+
+            table tbody {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 14px !important;
+                width: 100% !important;
+            }
+
+            table tbody tr {
+                display: flex !important;
+                flex-direction: column !important;
+                background: #ffffff !important;
+                border: 1px solid #e2e8f0 !important;
+                border-radius: 14px !important;
+                padding: 12px 14px !important;
+                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+
+            table tbody tr td {
+                display: flex !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                gap: 12px !important;
+                padding: 8px 4px !important;
+                border-bottom: 1px solid #f1f5f9 !important;
+                text-align: right !important;
+                font-size: 13.5px !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+                word-break: break-word !important;
+            }
+
+            table tbody tr td:last-child {
+                border-bottom: none !important;
+                padding-bottom: 4px !important;
+            }
+
+            /* Rótulo da coluna vindo automaticamente do data-label */
+            table tbody tr td::before {
+                content: attr(data-label);
+                font-size: 11px !important;
+                font-weight: 800 !important;
+                text-transform: uppercase !important;
+                letter-spacing: 0.4px !important;
+                color: #64748b !important;
+                text-align: left !important;
+                flex-shrink: 0 !important;
+            }
+
+            /* Caso seja linha de mensagem vazia (ex: "Nenhum registro encontrado") */
+            table tbody tr td[colspan] {
+                justify-content: center !important;
+                text-align: center !important;
+            }
+
+            table tbody tr td[colspan]::before {
+                display: none !important;
+            }
+        }
+    </style>
 </head>
 <body>
 
     {% if usuario %}
     {% set eh_admin = (usuario.role == 'admin' or usuario.perfil == 'admin' or usuario.is_admin or usuario == 'admin' or (usuario is mapping and usuario.role == 'admin')) %}
-    <!-- Header Superior -->
-    <header class="app-header" style="display: flex; justify-content: space-between; align-items: center; padding: 0 30px; height: 60px;">
+    
+    <!-- Header Superior (Idêntico no Desktop, Hambúrguer no Mobile) -->
+    <header class="app-header">
         
-        <!-- Logo e Marca (Clicável para voltar ao Dashboard) -->
+        <!-- Logo e Marca -->
         <a href="/" class="header-brand" style="text-decoration: none; cursor: pointer;" title="Voltar para a Página Inicial">
             <img src="{{ url_for('static', path='IMG/logo.png') }}" alt="Logo AAPM" class="header-logo">
             <span style="color: #ff6b00;">AAPM - PDV</span>
         </a>
         
-        <!-- Navbar Centralizada -->
-        <nav style="display: flex; gap: 24px; align-items: center;">
-            <!-- Rotas comuns: Operador e Admin -->
-            <a href="/pdv" style="text-decoration: none; color: #555; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+        <!-- Navbar Desktop -->
+        <nav class="header-nav">
+            <a href="/pdv">
                 <i class="fa-solid fa-cash-register" style="color: #ff6b00;"></i> PDV
             </a>
 
-            <a href="/produtos" style="text-decoration: none; color: #555; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+            <a href="/produtos">
                 <i class="fa-solid fa-box" style="color: #ff6b00;"></i> Produtos
             </a>
 
-            <!-- Movimentações: exclusivo Admin -->
             {% if eh_admin %}
-            <a href="/movimentacoes" style="text-decoration: none; color: #555; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+            <a href="/movimentacoes">
                 <i class="fa-solid fa-cart-shopping" style="color: #ff6b00;"></i> Movimentações
             </a>
             {% endif %}
 
-            <!-- Histórico: comum a Operador e Admin -->
-            <a href="/pdv/historico" style="text-decoration: none; color: #555; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+            <a href="/pdv/historico">
                 <i class="fa-solid fa-clock-rotate-left" style="color: #ff6b00;"></i> Histórico
             </a>
 
-            <!-- Cadastros e Gestão: exclusivo Admin -->
             {% if eh_admin %}
-            <a href="/clientes" style="text-decoration: none; color: #555; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+            <a href="/clientes">
                 <i class="fa-solid fa-address-book" style="color: #ff6b00;"></i> Clientes
             </a>
 
-            <a href="/categorias" style="text-decoration: none; color: #555; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+            <a href="/categorias">
                 <i class="fa-solid fa-tag" style="color: #ff6b00;"></i> Categorias
             </a>
 
-            <a href="/usuarios" style="text-decoration: none; color: #555; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+            <a href="/usuarios">
                 <i class="fa-solid fa-users" style="color: #ff6b00;"></i> Usuários
             </a>
             {% endif %}
         </nav>
 
-        <!-- Informações do Usuário + Botão de Logout -->
-        <div style="display: flex; align-items: center; gap: 15px;">
+        <!-- Usuário + Sair (Desktop) -->
+        <div class="header-actions">
             <div class="header-user">
                 <i class="fa-solid fa-circle-user"></i>
                 <span>{{ usuario.nome if usuario else 'Usuário' }}</span>
             </div>
 
-            <a href="/auth/logout" style="text-decoration: none; color: #dc2626; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 6px; background-color: #fef2f2; border: 1px solid #fecaca;" title="Sair do sistema">
+            <a href="/auth/logout" class="btn-logout" title="Sair do sistema">
                 <i class="fa-solid fa-right-from-bracket"></i> Sair
             </a>
         </div>
+
+        <!-- Botão Hambúrguer (Visível apenas em Tablet/Celular) -->
+        <button type="button" class="btn-hamburger" id="btn-abrir-menu" aria-label="Abrir menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
         
     </header>
+
+    <!-- Overlay e Gaveta Lateral Mobile -->
+    <div class="mobile-nav-overlay" id="mobile-overlay"></div>
+
+    <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer-header">
+            <div class="mobile-drawer-user">
+                <i class="fa-solid fa-circle-user"></i>
+                <span>{{ usuario.nome if usuario else 'Usuário' }}</span>
+            </div>
+            <button type="button" class="btn-close-drawer" id="btn-fechar-menu" aria-label="Fechar menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <nav class="mobile-drawer-links">
+            <a href="/pdv">
+                <i class="fa-solid fa-cash-register"></i> PDV
+            </a>
+
+            <a href="/produtos">
+                <i class="fa-solid fa-box"></i> Produtos
+            </a>
+
+            {% if eh_admin %}
+            <a href="/movimentacoes">
+                <i class="fa-solid fa-cart-shopping"></i> Movimentações
+            </a>
+            {% endif %}
+
+            <a href="/pdv/historico">
+                <i class="fa-solid fa-clock-rotate-left"></i> Histórico
+            </a>
+
+            {% if eh_admin %}
+            <a href="/clientes">
+                <i class="fa-solid fa-address-book"></i> Clientes
+            </a>
+
+            <a href="/categorias">
+                <i class="fa-solid fa-tag"></i> Categorias
+            </a>
+
+            <a href="/usuarios">
+                <i class="fa-solid fa-users"></i> Usuários
+            </a>
+            {% endif %}
+        </nav>
+
+        <div class="mobile-drawer-footer">
+            <a href="/auth/logout" class="btn-logout">
+                <i class="fa-solid fa-right-from-bracket"></i> Sair do Sistema
+            </a>
+        </div>
+    </aside>
     {% endif %}
 
     <!-- Conteúdo Dinâmico -->
@@ -113,6 +472,65 @@
             background-color: #fff7ed !important;
         }
     </style>
+
+    <!-- Script do Menu Hambúrguer + Conversão Automática de Tabelas para Cards no Mobile -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Controle do Menu Hambúrguer
+            const btnAbrir = document.getElementById('btn-abrir-menu');
+            const btnFechar = document.getElementById('btn-fechar-menu');
+            const drawer = document.getElementById('mobile-drawer');
+            const overlay = document.getElementById('mobile-overlay');
+
+            function abrirMenu() {
+                if (drawer && overlay) {
+                    drawer.classList.add('aberto');
+                    overlay.classList.add('ativo');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+
+            function fecharMenu() {
+                if (drawer && overlay) {
+                    drawer.classList.remove('aberto');
+                    overlay.classList.remove('ativo');
+                    document.body.style.overflow = '';
+                }
+            }
+
+            if (btnAbrir) btnAbrir.addEventListener('click', abrirMenu);
+            if (btnFechar) btnFechar.addEventListener('click', fecharMenu);
+            if (overlay) overlay.addEventListener('click', fecharMenu);
+
+            // 2. Injeta automaticamente os nomes das colunas (data-label) em todas as tabelas
+            function aplicarRotulosTabelasMobile() {
+                document.querySelectorAll('table').forEach(function(tabela) {
+                    const cabecalhos = Array.from(tabela.querySelectorAll('thead th')).map(function(th) {
+                        return th.textContent.trim();
+                    });
+
+                    if (cabecalhos.length === 0) return;
+
+                    tabela.querySelectorAll('tbody tr').forEach(function(linha) {
+                        const celulas = linha.querySelectorAll('td');
+                        celulas.forEach(function(td, index) {
+                            if (!td.hasAttribute('data-label') && cabecalhos[index]) {
+                                td.setAttribute('data-label', cabecalhos[index]);
+                            }
+                        });
+                    });
+                });
+            }
+
+            aplicarRotulosTabelasMobile();
+
+            // Observa tabelas atualizadas dinamicamente via JavaScript (ex: filtros instantâneos)
+            const observer = new MutationObserver(function() {
+                aplicarRotulosTabelasMobile();
+            });
+            observer.observe(document.body, { childList: true, subtree: true });
+        });
+    </script>
 
 </body>
 </html>
