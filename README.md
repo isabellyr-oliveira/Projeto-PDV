@@ -1,4 +1,4 @@
-# Instalar as bibliotecas 
+gi# Instalar as bibliotecas 
 
 no terminal:
 ```bash

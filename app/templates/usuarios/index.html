@@ -310,48 +310,56 @@
         color: #991B1B;
     }
 
+    /* Botões de Ação em Ícones Quadrados (Idêntico à Gestão de Clientes) */
     .actions-cell {
         display: flex;
         align-items: center;
+        justify-content: flex-end;
         gap: 8px;
     }
 
-    .btn-action {
-        padding: 6px 12px;
-        border-radius: 6px;
-        font-size: 13px;
-        font-weight: 600;
+    .btn-action-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        font-size: 13.5px;
         text-decoration: none;
         border: none;
         cursor: pointer;
-        transition: background-color 0.2s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
     }
 
-    .btn-edit {
-        background-color: #F1F5F9;
-        color: #334155;
+    .btn-edit-icon {
+        background-color: #FEF9C3;
+        color: #CA8A04;
     }
 
-    .btn-edit:hover {
-        background-color: #E2E8F0;
+    .btn-edit-icon:hover {
+        background-color: #FEF08A;
+        color: #A16207;
     }
 
-    .btn-toggle-off {
+    .btn-toggle-off-icon {
         background-color: #FEF2F2;
         color: #DC2626;
     }
 
-    .btn-toggle-off:hover {
+    .btn-toggle-off-icon:hover {
         background-color: #FEE2E2;
+        color: #B91C1C;
     }
 
-    .btn-toggle-on {
+    .btn-toggle-on-icon {
         background-color: #F0FDF4;
         color: #16A34A;
     }
 
-    .btn-toggle-on:hover {
+    .btn-toggle-on-icon:hover {
         background-color: #DCFCE7;
+        color: #15803D;
     }
 
     .usr-empty-state {
@@ -443,9 +451,9 @@
     }
 
     .page-num.active {
-        background-color: #2563eb !important;
+        background-color: #ff6b35 !important;
         color: #ffffff !important;
-        box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3) !important;
+        box-shadow: 0 2px 6px rgba(255, 107, 53, 0.3) !important;
     }
 
     .page-dots {
@@ -558,7 +566,7 @@
                     <th>E-mail</th>
                     <th>Perfil</th>
                     <th>Status</th>
-                    <th style="width: 180px;">Ações</th>
+                    <th style="width: 120px; text-align: right;">Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -578,16 +586,22 @@
                     </td>
                     <td>
                         <div class="actions-cell">
-                            <a href="/usuarios/{{ u.id }}/editar" class="btn-action btn-edit">Editar</a>
+                            <a href="/usuarios/{{ u.id }}/editar" class="btn-action-icon btn-edit-icon" title="Editar usuário">
+                                <i class="fa-solid fa-pen"></i>
+                            </a>
 
                             <form id="form-usuario-{{ u.id }}" action="/usuarios/{{ u.id }}/toggle-ativo" method="post"
-                                style="display: inline;">
+                                style="display: inline-flex; margin: 0;">
                                 {% if u.ativo %}
-                                <button type="button" class="btn-action btn-toggle-off" title="Desativar usuário"
-                                    onclick="abrirModalUsuario('form-usuario-{{ u.id }}', '{{ u.nome }}', 'desativar')">Desativar</button>
+                                <button type="button" class="btn-action-icon btn-toggle-off-icon" title="Desativar usuário"
+                                    onclick="abrirModalUsuario('form-usuario-{{ u.id }}', '{{ u.nome }}', 'desativar')">
+                                    <i class="fa-solid fa-user-xmark"></i>
+                                </button>
                                 {% else %}
-                                <button type="button" class="btn-action btn-toggle-on" title="Ativar usuário"
-                                    onclick="abrirModalUsuario('form-usuario-{{ u.id }}', '{{ u.nome }}', 'ativar')">Ativar</button>
+                                <button type="button" class="btn-action-icon btn-toggle-on-icon" title="Ativar usuário"
+                                    onclick="abrirModalUsuario('form-usuario-{{ u.id }}', '{{ u.nome }}', 'ativar')">
+                                    <i class="fa-solid fa-user-check"></i>
+                                </button>
                                 {% endif %}
                             </form>
                         </div>
@@ -648,8 +662,6 @@
         </div>
     </div>
     {% endif %}
-
-   
 
 </div>
 
