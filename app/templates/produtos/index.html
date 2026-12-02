@@ -339,12 +339,12 @@
     }
 
     .prod-btn-icon.edit {
-        background-color: #eff6ff;
-        color: #2563eb;
+        background-color: #fef9c3;
+        color: #ca8a04;
     }
 
     .prod-btn-icon.edit:hover {
-        background-color: #2563eb;
+        background-color: #ca8a04;
         color: #ffffff;
     }
 
@@ -648,7 +648,7 @@
                     <td>
                         <div class="prod-actions">
                             <a href="/produtos/{{ produto.id }}/editar" class="prod-btn-icon edit" title="Editar">
-                                <i class="fa-solid fa-pen-to-square"></i>
+                                <i class="fa-solid fa-pencil"></i>
                             </a>
                             {% if usuario and usuario.role == 'admin' %}
                             <button type="button" class="prod-btn-icon delete" title="Excluir"
@@ -759,4 +759,4 @@
     });
 </script>
 
-{% endblock %}
+{% endblock %} 
