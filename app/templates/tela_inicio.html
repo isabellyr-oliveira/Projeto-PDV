@@ -144,12 +144,15 @@
             color: #94a3b8;
             font-size: 15px;
             pointer-events: none;
+            z-index: 2;
             transition: color 0.2s;
         }
 
         .input-wrapper input {
+            position: relative;
+            z-index: 1;
             width: 100%;
-            padding: 14px 44px 14px 42px;
+            padding: 14px 46px 14px 42px;
             border: 1px solid #cbd5e1;
             border-radius: 12px;
             font-size: 15px;
@@ -175,13 +178,17 @@
         /* Botão olho ver/ocultar senha */
         .btn-toggle-senha {
             position: absolute;
-            right: 14px;
-            background: none;
-            border: none;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5 !important;
+            pointer-events: auto !important;
+            background: transparent !important;
+            border: none !important;
             color: #94a3b8;
-            cursor: pointer;
-            padding: 4px;
-            font-size: 15px;
+            cursor: pointer !important;
+            padding: 6px;
+            font-size: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -189,7 +196,7 @@
         }
 
         .btn-toggle-senha:hover {
-            color: #ff6b00;
+            color: #ff6b00 !important;
         }
 
         /* Botão ENTRAR Ampliado na paleta Laranja AAPM */
@@ -313,6 +320,110 @@
             max-width: 100%;
             height: auto;
         }
+
+        /* =========================================================
+           RESPONSIVIDADE MOBILE E TABLET (DESKTOP 100% INTACTO)
+           ========================================================= */
+        @media (max-width: 992px) {
+            body {
+                height: auto !important;
+                min-height: 100vh !important;
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
+                align-items: flex-start !important;
+                padding: 24px 16px 40px 16px !important;
+                box-sizing: border-box !important;
+            }
+
+            .hero-container {
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: auto !important;
+                padding: 0 !important;
+                margin: 0 auto !important;
+                gap: 28px !important;
+            }
+
+            .content-left,
+            .content-right {
+                width: 100% !important;
+                max-width: 480px !important;
+                padding: 0 !important;
+                margin: 0 auto !important;
+                box-sizing: border-box !important;
+            }
+
+            .logo-area {
+                display: flex !important;
+                justify-content: center !important;
+                width: 100% !important;
+                margin-top: 8px !important;
+            }
+
+            .logo-circle-wrapper {
+                width: 58px !important;
+                height: 58px !important;
+            }
+
+            .main-logo .logo-text {
+                font-size: 26px !important;
+            }
+
+            .login-box-integrado {
+                max-width: 100% !important;
+                width: 100% !important;
+                padding: 26px 20px !important;
+                margin-top: 18px !important;
+                border-radius: 18px !important;
+            }
+
+            /* Oculta os 3 selos do rodapé apenas no celular/tablet */
+            .features-footer {
+                display: none !important;
+            }
+
+            .hero-text-right {
+                text-align: center !important;
+            }
+
+            .hero-text-right h1 {
+                font-size: 28px !important;
+                line-height: 1.15 !important;
+            }
+
+            .hero-text-right p {
+                font-size: 14.5px !important;
+            }
+
+            .cards-vitrine-row {
+                flex-direction: column !important;
+                align-items: center !important;
+                width: 100% !important;
+                gap: 16px !important;
+            }
+
+            .mockup-card-clean {
+                flex: none !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: 320px !important;
+            }
+
+            .side-cards {
+                width: 100% !important;
+                min-width: 0 !important;
+                gap: 14px !important;
+            }
+
+            .card-mini {
+                width: 100% !important;
+                box-sizing: border-box !important;
+                margin: 0 !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -357,7 +468,7 @@
                         <div class="input-wrapper">
                             <i class="fa-solid fa-lock icon-left"></i>
                             <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required autocomplete="current-password">
-                            <button type="button" class="btn-toggle-senha" onclick="alternarVisibilidadeSenha()" title="Mostrar/Ocultar senha">
+                            <button type="button" id="btn-toggle-senha" class="btn-toggle-senha" title="Mostrar/Ocultar senha" aria-label="Mostrar ou ocultar senha">
                                 <i id="icone-olho" class="fa-regular fa-eye"></i>
                             </button>
                         </div>
@@ -432,24 +543,40 @@
 
     <script src="{{ url_for('static', path='JS/tela_inicio.js') }}"></script>
     <script>
-        function alternarVisibilidadeSenha() {
+        document.addEventListener('DOMContentLoaded', function() {
+            const btnToggle = document.getElementById('btn-toggle-senha');
             const inputSenha = document.getElementById('senha');
             const iconeOlho = document.getElementById('icone-olho');
+            const formLogin = document.getElementById('form-login');
 
-            if (inputSenha.type === 'password') {
-                inputSenha.type = 'text';
-                iconeOlho.classList.remove('fa-eye');
-                iconeOlho.classList.add('fa-eye-slash');
-            } else {
-                inputSenha.type = 'password';
-                iconeOlho.classList.remove('fa-eye-slash');
-                iconeOlho.classList.add('fa-eye');
+            if (btnToggle && inputSenha && iconeOlho) {
+                btnToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    if (inputSenha.type === 'password') {
+                        inputSenha.type = 'text';
+                        iconeOlho.classList.remove('fa-eye');
+                        iconeOlho.classList.add('fa-eye-slash');
+                    } else {
+                        inputSenha.type = 'password';
+                        iconeOlho.classList.remove('fa-eye-slash');
+                        iconeOlho.classList.add('fa-eye');
+                    }
+                });
             }
-        }
 
-        document.getElementById('form-login').addEventListener('submit', function() {
-            const btn = document.getElementById('btn-submit-login');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Autenticando...</span>';
+            if (formLogin) {
+                formLogin.addEventListener('submit', function() {
+                    const btn = document.getElementById('btn-submit-login');
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Autenticando...</span>';
+                    }
+                });
+            }
         });
-    </script
+    </script>
+
+</body>
+</html>

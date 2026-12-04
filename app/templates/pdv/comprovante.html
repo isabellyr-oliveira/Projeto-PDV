@@ -5,8 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Comprovante #{{ venda.id }} — AAPM SENAI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        /* Importação da fonte monospace mais moderna e legível */
+        /* Importação da fonte monospace moderna e legível */
         @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&display=swap');
 
         * {
@@ -15,124 +16,198 @@
             padding: 0;
         }
 
-        body { 
-            font-family: 'JetBrains Mono', 'Courier New', monospace; 
-            background: #f1f5f9; 
-            color: #0f172a; 
+        body {
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            background: #f1f5f9;
+            color: #0f172a;
             display: flex;
             flex-direction: column;
-            align-items: center;s
+            align-items: center;
             justify-content: center;
             min-height: 100vh;
-            padding: 20px;
+            padding: 32px 16px;
         }
 
         .container-comprovante {
             width: 100%;
-            max-width: 360px;
+            max-width: 390px;
         }
 
-        .cupom { 
-            background: #ffffff; 
+        .cupom {
+            background: #ffffff;
             border: 1px solid #e2e8f0;
-            border-radius: 12px; 
-            padding: 24px; 
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-radius: 14px;
+            padding: 28px 26px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
         }
 
         .header-cupom {
             text-align: center;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
 
-        .logo-txt { 
+        .logo-txt {
             font-weight: 800;
-            font-size: 20px; 
+            font-size: 21px;
             letter-spacing: -0.5px;
             color: #0f172a;
         }
 
-        .subtitulo { 
+        .subtitulo {
             color: #64748b;
-            font-size: 11px; 
-            margin-top: 4px;
+            font-size: 11.5px;
+            margin-top: 6px;
             font-weight: 600;
         }
 
-        .linha-sep { 
-            border: none; 
+        .linha-sep {
+            border: none;
             border-top: 1px dashed #cbd5e1;
-            margin: 12px 0; 
+            margin: 16px 0;
         }
 
-        .item-linha { 
-            display: flex; 
+        .item-bloco {
+            margin-bottom: 12px;
+        }
+
+        .item-bloco:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .item-linha {
+            display: flex;
             justify-content: space-between;
             align-items: baseline;
-            font-size: 12px; 
-            margin-bottom: 4px; 
+            gap: 12px;
+            font-size: 12.5px;
+            margin-bottom: 4px;
             font-weight: 600;
         }
 
-        .item-desc { 
-            color: #64748b; 
-            font-size: 10px; 
-            margin-bottom: 8px; 
+        .item-desc {
+            color: #64748b;
+            font-size: 11px;
         }
 
-        .total-linha { 
-            display: flex; 
+        .total-linha {
+            display: flex;
             justify-content: space-between;
-            font-size: 12px; 
-            margin-bottom: 4px; 
-            color: #475569; 
+            font-size: 12.5px;
+            margin-bottom: 6px;
+            color: #475569;
         }
 
-        .total-final { 
-            display: flex; 
+        .total-final {
+            display: flex;
             justify-content: space-between;
-            font-size: 17px; 
-            font-weight: 800; 
-            margin-top: 8px; 
+            align-items: baseline;
+            font-size: 18px;
+            font-weight: 800;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid #f1f5f9;
             color: #0f172a;
         }
 
-        .desc-linha { color: #16a34a; }
-
-        .pag-titulo { 
-            font-weight: 700; 
-            font-size: 11px; 
-            color: #64748b; 
-            margin-bottom: 8px; 
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+        .desc-linha {
+            color: #16a34a;
         }
 
-        .btn { 
+        .pag-titulo {
+            font-weight: 700;
+            font-size: 11px;
+            color: #64748b;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .pag-linha {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 12.5px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .pag-linha:last-child {
+            margin-bottom: 0;
+        }
+
+        .obs-box {
+            font-size: 11.5px;
+            color: #64748b;
+            font-style: italic;
+            line-height: 1.45;
+        }
+
+        .actions-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .btn {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            text-align: center; 
-            margin-top: 10px;
-            padding: 12px; 
-            border-radius: 8px; 
+            text-align: center;
+            height: 46px;
+            padding: 0 18px;
+            border-radius: 10px;
             font-weight: 700;
-            font-size: 13px; 
-            text-decoration: none; 
-            border: none; 
-            cursor: pointer; 
-            width: 100%; 
-            transition: all 0.2s;
-            font-family: inherit;
+            font-size: 13.5px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s, transform 0.1s;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
         }
 
-        .btn-imprimir { background: #ff6b00; color: #fff; margin-top: 16px; }
-        .btn-imprimir:hover { background: #e05e00; }
-        .btn-nova { background: #0f172a; color: #fff; }
-        .btn-nova:hover { background: #1e293b; }
-        .btn-hist { background: #e2e8f0; color: #0f172a; }
-        .btn-hist:hover { background: #cbd5e1; }
+        .btn-imprimir {
+            background: #ff6b35;
+            color: #ffffff;
+        }
+
+        .btn-imprimir:hover {
+            background: #e85a26;
+        }
+
+        .btn-nova {
+            background: #0f172a;
+            color: #ffffff;
+        }
+
+        .btn-nova:hover {
+            background: #1e293b;
+        }
+
+        .btn-hist {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .btn-hist:hover {
+            background: #cbd5e1;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 14px;
+            }
+
+            .cupom {
+                padding: 22px 18px;
+            }
+
+            .btn {
+                height: 44px;
+            }
+        }
 
         /* ========================================================= */
         /* REGRAS RÍGIDAS DE IMPRESSÃO (CUPOM TÉRMICO / PDF CLEAN)    */
@@ -143,11 +218,12 @@
         }
 
         @media print {
-            body { 
-                background: #fff !important; 
-                margin: 0 !important; 
+            body {
+                background: #ffffff !important;
+                margin: 0 !important;
                 padding: 10px !important;
                 display: block !important;
+                min-height: auto !important;
             }
 
             .container-comprovante {
@@ -156,14 +232,14 @@
                 margin: 0 auto !important;
             }
 
-            .cupom { 
-                border: none !important; 
-                padding: 0 !important; 
+            .cupom {
+                border: none !important;
+                padding: 0 !important;
                 border-radius: 0 !important;
                 box-shadow: none !important;
             }
 
-            .no-print { 
+            .no-print {
                 display: none !important; /* Esconde todos os botões na hora de imprimir */
             }
         }
@@ -188,7 +264,7 @@
                 <span>{{ venda.cliente.nome }}</span>
             </div>
             {% if venda.cliente.is_associado %}
-            <div class="item-linha desc-linha">
+            <div class="item-linha desc-linha" style="margin-top: 6px; margin-bottom: 0;">
                 <span>Associado</span>
                 <span>✓ {{ venda.desconto_percentual|int }}% desc.</span>
             </div>
@@ -197,12 +273,14 @@
             {% endif %}
 
             {% for item in venda.itens %}
-            <div class="item-linha">
-                <span>{{ item.produto_nome }}</span>
-                <span>R$ {{ "%.2f"|format(item.subtotal) }}</span>
-            </div>
-            <div class="item-desc">
-                {{ item.quantidade }} × R$ {{ "%.2f"|format(item.preco_unitario) }}
+            <div class="item-bloco">
+                <div class="item-linha">
+                    <span>{{ item.produto_nome }}</span>
+                    <span>R$ {{ "%.2f"|format(item.subtotal) }}</span>
+                </div>
+                <div class="item-desc">
+                    {{ item.quantidade }} × R$ {{ "%.2f"|format(item.preco_unitario) }}
+                </div>
             </div>
             {% endfor %}
 
@@ -229,12 +307,12 @@
             <hr class="linha-sep">
             <div class="pag-titulo">Forma(s) de Pagamento</div>
             {% for pag in venda.pagamentos %}
-            <div class="item-linha">
+            <div class="pag-linha">
                 <span>• {{ pag.forma_pagamento }}</span>
                 <span>R$ {{ "%.2f"|format(pag.valor) }}</span>
             </div>
             {% else %}
-            <div class="item-linha" style="color:#64748b; font-size:11px;">
+            <div class="pag-linha" style="color:#64748b; font-size:11.5px;">
                 <span>• Não informada</span>
                 <span>R$ {{ "%.2f"|format(venda.total_liquido) }}</span>
             </div>
@@ -242,17 +320,23 @@
 
             {% if venda.observacao %}
             <hr class="linha-sep">
-            <div style="font-size:11px; color:#64748b; font-style: italic;">
+            <div class="obs-box">
                 Obs: {{ venda.observacao }}
             </div>
             {% endif %}
         </div>
 
         <!-- BOTÕES DE AÇÃO (OCULTOS NA IMPRESSÃO) -->
-        <div class="no-print">
-            <button onclick="window.print()" class="btn btn-imprimir">🖨️ Imprimir Comprovante</button>
-            <a href="/pdv" class="btn btn-nova">+ Nova Venda</a>
-            <a href="/pdv/historico" class="btn btn-hist">Ver Histórico</a>
+        <div class="actions-box no-print">
+            <button onclick="window.print()" class="btn btn-imprimir">
+                <i class="fa-solid fa-print"></i> Imprimir Comprovante
+            </button>
+            <a href="/pdv" class="btn btn-nova">
+                <i class="fa-solid fa-plus"></i> Nova Venda
+            </a>
+            <a href="/pdv/historico" class="btn btn-hist">
+                <i class="fa-solid fa-clock-rotate-left"></i> Ver Histórico
+            </a>
         </div>
     </div>
 

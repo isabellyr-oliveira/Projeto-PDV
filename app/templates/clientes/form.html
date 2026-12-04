@@ -4,195 +4,317 @@
 
 {% block content %}
 <style>
-    .page-container {
-        padding: 40px 24px;
-        max-width: 800px;
+    .cli-form-page {
+        padding: 36px 24px;
+        max-width: 780px;
         margin: 0 auto;
         width: 100%;
         box-sizing: border-box;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     }
 
-    .form-card {
+    .cli-form-card {
         background-color: #ffffff;
-        border: 1px solid #E2E8F0;
-        border-radius: 12px;
-        padding: 40px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+        border: 1px solid #f1f5f9;
+        border-radius: 14px;
+        padding: 36px 40px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
 
-    .header-info {
+    .cli-form-header {
         display: flex;
         align-items: center;
-        gap: 14px;
+        gap: 16px;
         margin-bottom: 28px;
-        padding-bottom: 20px;
-        border-bottom: 1px solid #E2E8F0;
+        padding-bottom: 22px;
+        border-bottom: 1px solid #f1f5f9;
     }
 
-    .header-icon {
-        font-size: 28px;
-        color: #ff6b2b;
+    .cli-form-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background-color: #fff7ed;
+        color: #ff6b35;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
     }
 
-    .header-title {
+    .cli-form-title {
         font-size: 22px;
-        font-weight: 800;
-        color: #2D3748;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0;
+        line-height: 1.2;
     }
 
-    .alert-error {
-        background-color: #FFF5F5;
-        border: 1px solid #FEB2B2;
-        color: #C53030;
-        padding: 14px 18px;
+    .cli-form-subtitle {
+        font-size: 13.5px;
+        color: #94a3b8;
+        margin: 4px 0 0 0;
+    }
+
+    .cli-alert-error {
+        background-color: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+        padding: 13px 16px;
         border-radius: 8px;
-        font-size: 14px;
+        font-size: 13.5px;
         font-weight: 600;
-        margin-bottom: 24px;
+        margin-bottom: 22px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
     }
 
-    .form-group {
-        margin-bottom: 24px;
+    .cli-fields-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
     }
 
-    .form-group label {
+    .cli-form-group {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+    }
+
+    .cli-form-group label.cli-field-label {
         display: block;
         font-size: 12px;
         font-weight: 700;
-        color: #718096;
+        color: #64748b;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
     }
 
-    .form-group input[type="text"] {
+    .cli-form-group input[type="text"] {
         width: 100%;
-        padding: 14px 16px;
-        border: 1px solid #CBD5E1;
+        height: 46px;
+        padding: 0 15px;
+        border: 1px solid #cbd5e1;
         border-radius: 8px;
-        font-size: 15px;
+        font-size: 14.5px;
+        color: #1e293b;
         outline: none;
         box-sizing: border-box;
+        background-color: #ffffff;
         transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .form-group input[type="text"]:focus {
-        border-color: #ff6b2b;
-        box-shadow: 0 0 0 3px rgba(255, 107, 43, 0.15);
+    .cli-form-group input[type="text"]:focus {
+        border-color: #ff6b35;
+        box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.14);
     }
 
-    .checkbox-group {
+    .cli-checkbox-card {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 12px;
+        padding: 14px 16px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background-color: #f8fafc;
         cursor: pointer;
+        user-select: none;
+        transition: border-color 0.2s, background-color 0.2s;
     }
 
-    .checkbox-group input {
-        accent-color: #ff6b2b;
+    .cli-checkbox-card:hover {
+        border-color: #fed7aa;
+        background-color: #fff7ed;
+    }
+
+    .cli-checkbox-card input[type="checkbox"] {
+        accent-color: #ff6b35;
         width: 18px;
         height: 18px;
         cursor: pointer;
+        flex-shrink: 0;
+        margin: 0;
     }
 
-    .actions-container {
+    .cli-checkbox-card span {
+        font-size: 14px;
+        font-weight: 600;
+        color: #334155;
+        line-height: 1.4;
+    }
+
+    .cli-actions-container {
         display: flex;
         align-items: center;
         gap: 14px;
-        margin-top: 32px;
+        margin-top: 28px;
+        padding-top: 22px;
+        border-top: 1px solid #f1f5f9;
     }
 
-    .btn-salvar {
-        flex: 1;
-        padding: 14px;
-        background-color: #ff6b2b;
+    .cli-btn-salvar {
+        flex: 1.5;
+        height: 46px;
+        padding: 0 24px;
+        background-color: #ff6b35;
         color: #ffffff;
         border: none;
         border-radius: 8px;
-        font-size: 15px;
+        font-size: 14.5px;
         font-weight: 700;
         cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
         transition: background-color 0.2s;
     }
 
-    .btn-salvar:hover {
-        background-color: #e55a1c;
+    .cli-btn-salvar:hover {
+        background-color: #e85a26;
     }
 
-    .btn-cancelar {
-        padding: 14px 28px;
-        background-color: #F1F5F9;
+    .cli-btn-cancelar {
+        flex: 1;
+        height: 46px;
+        padding: 0 24px;
+        background-color: #f1f5f9;
         color: #475569;
+        border: 1px solid #e2e8f0;
         text-decoration: none;
         border-radius: 8px;
-        font-size: 15px;
+        font-size: 14.5px;
         font-weight: 600;
-        text-align: center;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
         transition: background-color 0.2s;
     }
 
-    .btn-cancelar:hover {
-        background-color: #E2E8F0;
+    .cli-btn-cancelar:hover {
+        background-color: #e2e8f0;
+        color: #1e293b;
     }
 
-    .back-link {
+    .cli-back-link {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        margin-top: 24px;
-        color: #2D3748;
-        font-weight: 700;
-        font-size: 14px;
+        margin-top: 18px;
+        color: #334155;
+        font-weight: 600;
+        font-size: 13.5px;
         text-decoration: none;
+        transition: color 0.2s;
     }
 
-    .back-link:hover {
-        text-decoration: underline;
+    .cli-back-link:hover {
+        color: #ff6b35;
+    }
+
+    /* ==========================================
+       RESPONSIVIDADE MOBILE
+    ========================================== */
+    @media (max-width: 768px) {
+        .cli-form-page {
+            padding: 20px 12px;
+        }
+
+        .cli-form-card {
+            padding: 22px 18px;
+        }
+
+        .cli-form-header {
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            gap: 12px;
+        }
+
+        .cli-form-title {
+            font-size: 19px;
+        }
+
+        .cli-fields-stack {
+            gap: 16px;
+        }
+
+        .cli-form-group input[type="text"] {
+            height: 44px;
+            font-size: 14px;
+        }
+
+        .cli-actions-container {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+            margin-top: 22px;
+            padding-top: 18px;
+        }
+
+        .cli-btn-salvar,
+        .cli-btn-cancelar {
+            flex: none;
+            width: 100%;
+            height: 44px;
+        }
     }
 </style>
 
-<div class="page-container">
+<div class="cli-form-page">
 
-    <div class="form-card">
-        <div class="header-info">
-            <i class="fa-solid fa-user-plus header-icon"></i>
-            <div class="header-title">
-                {% if editando %}Editar Cliente{% else %}Novo Cliente{% endif %}
+    <div class="cli-form-card">
+        <div class="cli-form-header">
+            <div class="cli-form-icon">
+                <i class="fa-solid {% if editando %}fa-user-pen{% else %}fa-user-plus{% endif %}"></i>
+            </div>
+            <div>
+                <h1 class="cli-form-title">
+                    {% if editando %}Editar Cliente{% else %}Novo Cliente{% endif %}
+                </h1>
+                <p class="cli-form-subtitle">
+                    {% if editando %}Atualize os dados cadastrais e o vínculo de associado{% else %}Cadastre um novo cliente ou associado AAPM no sistema{% endif %}
+                </p>
             </div>
         </div>
 
         {% if erro %}
-        <div class="alert-error">
-            ⚠️ {{ erro }}
+        <div class="cli-alert-error">
+            <i class="fa-solid fa-triangle-exclamation"></i> {{ erro }}
         </div>
         {% endif %}
 
         <form action="{% if editando %}/clientes/{{ editando.id }}/editar{% else %}/clientes/novo{% endif %}" method="post">
-            
-            <div class="form-group">
-                <label for="nome">Nome Completo *</label>
-                <input type="text" id="nome" name="nome" placeholder="Digite o nome do cliente" 
-                       value="{% if editando %}{{ editando.nome }}{% elif valores %}{{ valores.nome }}{% endif %}" required autofocus>
+            <div class="cli-fields-stack">
+                <div class="cli-form-group">
+                    <label for="nome" class="cli-field-label">Nome Completo *</label>
+                    <input type="text" id="nome" name="nome" placeholder="Digite o nome do cliente"
+                           value="{% if editando %}{{ editando.nome }}{% elif valores %}{{ valores.nome }}{% endif %}" required autofocus>
+                </div>
+
+                <div class="cli-form-group">
+                    <label class="cli-checkbox-card">
+                        <input type="checkbox" name="is_associado" value="true"
+                            {{ 'checked' if (editando and editando.is_associado) or (valores and valores.is_associado) }}>
+                        <span>É associado AAPM (recebe 10% de desconto)</span>
+                    </label>
+                </div>
             </div>
 
-            <div class="form-group">
-                <label class="checkbox-group">
-                    <input type="checkbox" name="is_associado" value="true"
-                        {{ 'checked' if (editando and editando.is_associado) or (valores and valores.is_associado) }}>
-                    <span>É associado AAPM (recebe 10% de desconto)</span>
-                </label>
-            </div>
-
-            <div class="actions-container">
-                <button type="submit" class="btn-salvar">
+            <div class="cli-actions-container">
+                <button type="submit" class="cli-btn-salvar">
+                    <i class="fa-solid fa-check"></i>
                     {% if editando %}Salvar alterações{% else %}Cadastrar cliente{% endif %}
                 </button>
-                <a href="/clientes" class="btn-cancelar">Cancelar</a>
+                <a href="/clientes" class="cli-btn-cancelar">Cancelar</a>
             </div>
         </form>
     </div>
 
-    <a href="/clientes" class="back-link">
+    <a href="/clientes" class="cli-back-link">
         <i class="fa-solid fa-arrow-left"></i> Voltar para Clientes
     </a>
 

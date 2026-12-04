@@ -4,179 +4,271 @@
 
 {% block content %}
 <style>
-    .page-container {
-        padding: 40px 24px;
-        max-width: 800px;
+    .cat-form-page {
+        padding: 36px 24px;
+        max-width: 780px;
         margin: 0 auto;
         width: 100%;
         box-sizing: border-box;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     }
 
-    .form-card {
+    .cat-form-card {
         background-color: #ffffff;
-        border: 1px solid #E2E8F0;
-        border-radius: 12px;
-        padding: 40px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+        border: 1px solid #f1f5f9;
+        border-radius: 14px;
+        padding: 36px 40px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
 
-    .header-info {
+    .cat-form-header {
         display: flex;
         align-items: center;
-        gap: 14px;
+        gap: 16px;
         margin-bottom: 28px;
-        padding-bottom: 20px;
-        border-bottom: 1px solid #E2E8F0;
+        padding-bottom: 22px;
+        border-bottom: 1px solid #f1f5f9;
     }
 
-    .header-icon {
-        font-size: 28px;
+    .cat-form-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background-color: #fff7ed;
+        color: #ff6b35;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
     }
 
-    .header-title {
+    .cat-form-title {
         font-size: 22px;
-        font-weight: 800;
-        color: #2D3748;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0;
+        line-height: 1.2;
     }
 
-    .alert-error {
-        background-color: #FFF5F5;
-        border: 1px solid #FEB2B2;
-        color: #C53030;
-        padding: 14px 18px;
+    .cat-form-subtitle {
+        font-size: 13.5px;
+        color: #94a3b8;
+        margin: 4px 0 0 0;
+    }
+
+    .cat-alert-error {
+        background-color: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+        padding: 13px 16px;
         border-radius: 8px;
-        font-size: 14px;
+        font-size: 13.5px;
         font-weight: 600;
-        margin-bottom: 24px;
+        margin-bottom: 22px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
     }
 
-    .form-group {
-        margin-bottom: 24px;
+    .cat-form-group {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
     }
 
-    .form-group label {
+    .cat-form-group label {
         display: block;
         font-size: 12px;
         font-weight: 700;
-        color: #718096;
+        color: #64748b;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
     }
 
-    .form-group input {
+    .cat-form-group input {
         width: 100%;
-        padding: 14px 16px;
-        border: 1px solid #CBD5E1;
+        height: 46px;
+        padding: 0 15px;
+        border: 1px solid #cbd5e1;
         border-radius: 8px;
-        font-size: 15px;
+        font-size: 14.5px;
+        color: #1e293b;
         outline: none;
         box-sizing: border-box;
+        background-color: #ffffff;
         transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .form-group input:focus {
-        border-color: #FF6B35;
-        box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.15);
+    .cat-form-group input:focus {
+        border-color: #ff6b35;
+        box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.14);
     }
 
-    .actions-container {
+    .cat-actions-container {
         display: flex;
         align-items: center;
         gap: 14px;
-        margin-top: 32px;
+        margin-top: 28px;
+        padding-top: 22px;
+        border-top: 1px solid #f1f5f9;
     }
 
-    .btn-salvar {
-        flex: 1;
-        padding: 14px;
-        background-color: #FF6B35;
+    .cat-btn-salvar {
+        flex: 1.5;
+        height: 46px;
+        padding: 0 24px;
+        background-color: #ff6b35;
         color: #ffffff;
         border: none;
         border-radius: 8px;
-        font-size: 15px;
+        font-size: 14.5px;
         font-weight: 700;
         cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
         transition: background-color 0.2s;
     }
 
-    .btn-salvar:hover {
-        background-color: #e55a2b;
+    .cat-btn-salvar:hover {
+        background-color: #e85a26;
     }
 
-    .btn-cancelar {
-        padding: 14px 28px;
-        background-color: #F1F5F9;
+    .cat-btn-cancelar {
+        flex: 1;
+        height: 46px;
+        padding: 0 24px;
+        background-color: #f1f5f9;
         color: #475569;
+        border: 1px solid #e2e8f0;
         text-decoration: none;
         border-radius: 8px;
-        font-size: 15px;
+        font-size: 14.5px;
         font-weight: 600;
-        text-align: center;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
         transition: background-color 0.2s;
     }
 
-    .btn-cancelar:hover {
-        background-color: #E2E8F0;
+    .cat-btn-cancelar:hover {
+        background-color: #e2e8f0;
+        color: #1e293b;
     }
 
-    .back-link {
+    .cat-back-link {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        margin-top: 24px;
-        color: #2D3748;
-        font-weight: 700;
-        font-size: 14px;
+        margin-top: 18px;
+        color: #334155;
+        font-weight: 600;
+        font-size: 13.5px;
         text-decoration: none;
+        transition: color 0.2s;
     }
 
-    .back-link:hover {
-        text-decoration: underline;
+    .cat-back-link:hover {
+        color: #ff6b35;
+    }
+
+    /* ==========================================
+       RESPONSIVIDADE MOBILE
+    ========================================== */
+    @media (max-width: 768px) {
+        .cat-form-page {
+            padding: 20px 12px;
+        }
+
+        .cat-form-card {
+            padding: 22px 18px;
+        }
+
+        .cat-form-header {
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            gap: 12px;
+        }
+
+        .cat-form-title {
+            font-size: 19px;
+        }
+
+        .cat-form-group input {
+            height: 44px;
+            font-size: 14px;
+        }
+
+        .cat-actions-container {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+            margin-top: 22px;
+            padding-top: 18px;
+        }
+
+        .cat-btn-salvar,
+        .cat-btn-cancelar {
+            flex: none;
+            width: 100%;
+            height: 44px;
+        }
     }
 </style>
 
-<div class="page-container">
+<div class="cat-form-page">
 
-    <div class="form-card">
-        <div class="header-info">
-            <span class="header-icon">🏷️</span>
-            <div class="header-title">
-                {% if editando %}Editar Categoria{% else %}Nova Categoria{% endif %}
+    <div class="cat-form-card">
+        <div class="cat-form-header">
+            <div class="cat-form-icon">
+                <i class="fa-solid {% if editando %}fa-pen-to-square{% else %}fa-tag{% endif %}"></i>
+            </div>
+            <div>
+                <h1 class="cat-form-title">
+                    {% if editando %}Editar Categoria{% else %}Nova Categoria{% endif %}
+                </h1>
+                <p class="cat-form-subtitle">
+                    {% if editando %}Atualize o nome da categoria de produtos{% else %}Crie uma nova categoria para organizar o catálogo de produtos{% endif %}
+                </p>
             </div>
         </div>
 
         {% if erro %}
-        <div class="alert-error">
-            ⚠️ {{ erro }}
+        <div class="cat-alert-error">
+            <i class="fa-solid fa-triangle-exclamation"></i> {{ erro }}
         </div>
         {% endif %}
 
         <form action="{% if editando %}/categorias/{{ editando.id }}/editar{% else %}/categorias/nova{% endif %}" method="post">
-            <div class="form-group">
-                <label for="nome">Nome</label>
-                <input 
-                    type="text" 
-                    id="nome" 
-                    name="nome" 
-                    placeholder="Digite o nome da categoria" 
-                    value="{% if editando %}{{ editando.nome }}{% elif valores %}{{ valores.nome }}{% endif %}" 
-                    required 
+            <div class="cat-form-group">
+                <label for="nome">Nome da Categoria</label>
+                <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    placeholder="Digite o nome da categoria"
+                    value="{% if editando %}{{ editando.nome }}{% elif valores %}{{ valores.nome }}{% endif %}"
+                    required
                     autofocus
                 >
             </div>
 
-            <div class="actions-container">
-                <button type="submit" class="btn-salvar">
+            <div class="cat-actions-container">
+                <button type="submit" class="cat-btn-salvar">
+                    <i class="fa-solid fa-check"></i>
                     {% if editando %}Salvar alterações{% else %}Criar categoria{% endif %}
                 </button>
-                <a href="/categorias" class="btn-cancelar">Cancelar</a>
+                <a href="/categorias" class="cat-btn-cancelar">Cancelar</a>
             </div>
         </form>
     </div>
 
-    <a href="/categorias" class="back-link">
-        ← Ir para Categorias
+    <a href="/categorias" class="cat-back-link">
+        <i class="fa-solid fa-arrow-left"></i> Voltar para Categorias
     </a>
 
 </div>

@@ -3,36 +3,302 @@
 {% block title %}Nova Movimentação - AAPM{% endblock %}
 
 {% block content %}
-<link rel="stylesheet" href="{{ url_for('static', path='css/form_movimentacao.css') }}">
+<style>
+    .mov-form-page {
+        padding: 36px 24px;
+        max-width: 780px;
+        margin: 0 auto;
+        width: 100%;
+        box-sizing: border-box;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
 
-<div class="form-movimentacao-wrapper">
+    .mov-form-card {
+        background-color: #ffffff;
+        border: 1px solid #f1f5f9;
+        border-radius: 14px;
+        padding: 36px 40px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
 
-    <!-- Card de Cabeçalho -->
-    <div class="form-header-card">
-        <svg class="form-header-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M19 11H5M19 11C20.1046 11 21 11.8954 21 13V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V13C3 11.8954 3.89543 11 5 11M19 11V9C19 7.89543 18.1046 7 17 7M5 11V9C5 7.89543 5.89543 7 7 7M7 7V5C7 3.89543 7.89543 3 9 3H15C16.1046 3 17 3.89543 17 5V7M7 7H17" stroke="#FF6B35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div>
-            <h1 class="form-header-title">Registrar Movimentação</h1>
-            <p class="form-header-subtitle">Adicione entradas ou saídas de itens no estoque do sistema</p>
+    .mov-form-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 28px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .mov-form-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background-color: #fff7ed;
+        color: #ff6b35;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+    .mov-form-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    .mov-form-subtitle {
+        font-size: 13.5px;
+        color: #94a3b8;
+        margin: 4px 0 0 0;
+    }
+
+    .mov-alert-error {
+        background-color: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+        padding: 13px 16px;
+        border-radius: 8px;
+        font-size: 13.5px;
+        font-weight: 600;
+        margin-bottom: 22px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .mov-form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .mov-form-group {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+    }
+
+    .mov-form-group.full-width {
+        grid-column: span 2;
+    }
+
+    .mov-form-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+    }
+
+    .mov-form-control {
+        width: 100%;
+        height: 46px;
+        padding: 0 15px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 14.5px;
+        color: #1e293b;
+        outline: none;
+        box-sizing: border-box;
+        background-color: #ffffff;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .mov-form-control:focus {
+        border-color: #ff6b35;
+        box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.14);
+    }
+
+    .mov-info-box {
+        height: 46px;
+        padding: 0 16px;
+        border-radius: 8px;
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        color: #475569;
+        font-size: 13.5px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-sizing: border-box;
+    }
+
+    .mov-info-box strong {
+        color: #1e293b;
+    }
+
+    .mov-info-highlight {
+        background-color: #fff7ed;
+        border-color: #fed7aa;
+        color: #9a3412;
+    }
+
+    .mov-info-highlight strong {
+        color: #ff6b35;
+        font-size: 15px;
+    }
+
+    .mov-form-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 28px;
+        padding-top: 22px;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    .mov-btn-submit {
+        flex: 1.5;
+        height: 46px;
+        padding: 0 24px;
+        background-color: #ff6b35;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        font-size: 14.5px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: background-color 0.2s;
+    }
+
+    .mov-btn-submit:hover {
+        background-color: #e85a26;
+    }
+
+    .mov-btn-cancel {
+        flex: 1;
+        height: 46px;
+        padding: 0 24px;
+        background-color: #f1f5f9;
+        color: #475569;
+        border: 1px solid #e2e8f0;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 14.5px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        transition: background-color 0.2s;
+    }
+
+    .mov-btn-cancel:hover {
+        background-color: #e2e8f0;
+        color: #1e293b;
+    }
+
+    .mov-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 18px;
+        color: #334155;
+        font-weight: 600;
+        font-size: 13.5px;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    .mov-back-link:hover {
+        color: #ff6b35;
+    }
+
+    /* ==========================================
+       RESPONSIVIDADE MOBILE
+    ========================================== */
+    @media (max-width: 768px) {
+        .mov-form-page {
+            padding: 20px 12px;
+        }
+
+        .mov-form-card {
+            padding: 22px 18px;
+        }
+
+        .mov-form-header {
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            gap: 12px;
+        }
+
+        .mov-form-title {
+            font-size: 19px;
+        }
+
+        .mov-form-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .mov-form-group.full-width {
+            grid-column: span 1;
+        }
+
+        .mov-form-control {
+            height: 44px;
+            font-size: 14px;
+        }
+
+        .mov-subtotal-spacer {
+            display: none !important;
+        }
+
+        .mov-form-actions {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+            margin-top: 22px;
+            padding-top: 18px;
+        }
+
+        .mov-btn-submit,
+        .mov-btn-cancel {
+            flex: none;
+            width: 100%;
+            height: 44px;
+        }
+    }
+</style>
+
+<div class="mov-form-page">
+
+    <!-- Card Principal Unificado -->
+    <div class="mov-form-card">
+        <div class="mov-form-header">
+            <div class="mov-form-icon">
+                <i class="fa-solid fa-dolly"></i>
+            </div>
+            <div>
+                <h1 class="mov-form-title">Registrar Movimentação</h1>
+                <p class="mov-form-subtitle">Adicione entradas ou saídas de itens no estoque do sistema</p>
+            </div>
         </div>
-    </div>
 
-    {% if erro %}
-        <div class="alert-error">
-            <span>⚠️ {{ erro }}</span>
-        </div>
-    {% endif %}
+        {% if erro %}
+            <div class="mov-alert-error">
+                <i class="fa-solid fa-triangle-exclamation"></i> {{ erro }}
+            </div>
+        {% endif %}
 
-    <!-- Card Principal -->
-    <div class="form-card">
         <form action="/movimentacoes/nova" method="post">
-            <div class="form-grid">
-                
+            <div class="mov-form-grid">
+
                 <!-- Seleção do Produto -->
-                <div class="form-group full-width">
-                    <label class="form-label" for="select-produto">Produto</label>
-                    <select name="produto_id" required id="select-produto" class="form-control">
+                <div class="mov-form-group full-width">
+                    <label class="mov-form-label" for="select-produto">Produto</label>
+                    <select name="produto_id" required id="select-produto" class="mov-form-control">
                         <option value="">Selecione um produto...</option>
                         {% for p in produtos %}
                             <option value="{{ p.id }}"
@@ -46,16 +312,17 @@
                 </div>
 
                 <!-- Estoque Atual (Informativo Dinâmico) -->
-                <div id="info-estoque" class="form-group full-width" style="display:none">
-                    <div class="info-box">
-                        Estoque atual disponível: <strong id="valor-estoque">0</strong> unidades
+                <div id="info-estoque" class="mov-form-group full-width" style="display:none">
+                    <div class="mov-info-box">
+                        <i class="fa-solid fa-cubes" style="color: #ff6b35;"></i>
+                        <span>Estoque atual disponível: <strong id="valor-estoque">0</strong> unidades</span>
                     </div>
                 </div>
 
                 <!-- Tipo de Movimentação -->
-                <div class="form-group">
-                    <label class="form-label" for="select-tipo">Tipo de Operação</label>
-                    <select name="tipo" required id="select-tipo" class="form-control">
+                <div class="mov-form-group">
+                    <label class="mov-form-label" for="select-tipo">Tipo de Operação</label>
+                    <select name="tipo" required id="select-tipo" class="mov-form-control">
                         <option value="">Selecione o tipo...</option>
                         {% for t in tipos %}
                             <option value="{{ t.value }}">
@@ -66,65 +333,66 @@
                 </div>
 
                 <!-- Quantidade -->
-                <div class="form-group">
-                    <label class="form-label" for="input-quantidade">Quantidade</label>
+                <div class="mov-form-group">
+                    <label class="mov-form-label" for="input-quantidade">Quantidade</label>
                     <input type="number"
                            name="quantidade"
                            min="1"
                            required
                            id="input-quantidade"
-                           class="form-control"
+                           class="mov-form-control"
                            placeholder="0">
                 </div>
 
                 <!-- Preço Unitário -->
-                <div class="form-group">
-                    <label class="form-label" for="input-preco">Preço Unitário (R$)</label>
+                <div class="mov-form-group">
+                    <label class="mov-form-label" for="input-preco">Preço Unitário (R$)</label>
                     <input type="number"
                            name="preco_unitario"
                            step="0.01"
                            min="0"
                            required
                            id="input-preco"
-                           class="form-control"
+                           class="mov-form-control"
                            placeholder="0.00">
                 </div>
 
                 <!-- Subtotal (Informativo Dinâmico) -->
-                <div id="info-subtotal" class="form-group" style="display:none">
-                    <label class="form-label">&nbsp;</label>
-                    <div class="info-box info-box-highlight">
-                        Valor Total: <strong id="valor-subtotal">R$ 0,00</strong>
+                <div id="info-subtotal" class="mov-form-group" style="display:none">
+                    <label class="mov-form-label mov-subtotal-spacer">&nbsp;</label>
+                    <div class="mov-info-box mov-info-highlight">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>Valor Total: <strong id="valor-subtotal">R$ 0,00</strong></span>
                     </div>
                 </div>
 
                 <!-- Observação -->
-                <div class="form-group full-width">
-                    <label class="form-label" for="input-observacao">Observação (opcional)</label>
+                <div class="mov-form-group full-width">
+                    <label class="mov-form-label" for="input-observacao">Observação (opcional)</label>
                     <input type="text"
                            name="observacao"
                            id="input-observacao"
                            maxlength="255"
-                           class="form-control"
+                           class="mov-form-control"
                            placeholder="Ex: Compra fornecedor X, Venda balcão...">
                 </div>
 
             </div>
 
             <!-- Botões de Ação -->
-            <div class="form-actions">
-                <button type="submit" class="btn-submit">Salvar Movimentação</button>
-                <a href="/movimentacoes" class="btn-cancel">Cancelar</a>
+            <div class="mov-form-actions">
+                <button type="submit" class="mov-btn-submit">
+                    <i class="fa-solid fa-check"></i> Salvar Movimentação
+                </button>
+                <a href="/movimentacoes" class="mov-btn-cancel">Cancelar</a>
             </div>
         </form>
     </div>
 
     <!-- Link Voltar -->
-    <div class="mov-back-box">
-        <a href="/movimentacoes" class="mov-back-link">
-            ← Voltar para o Histórico de Movimentações
-        </a>
-    </div>
+    <a href="/movimentacoes" class="mov-back-link">
+        <i class="fa-solid fa-arrow-left"></i> Voltar para o Histórico de Movimentações
+    </a>
 
 </div>
 
@@ -142,9 +410,9 @@
         const estoque = option.dataset.estoque;
         const preco   = option.dataset.preco;
 
-        if (estoque !== undefined) {
+        if (estoque !== undefined && option.value !== '') {
             valorEstoque.textContent = estoque;
-            infoEstoque.style.display = 'block';
+            infoEstoque.style.display = 'flex';
 
             if (preco) {
                 inputPreco.value = parseFloat(preco).toFixed(2);
@@ -166,7 +434,7 @@
                 style: 'currency',
                 currency: 'BRL'
             });
-            infoSubtotal.style.display = 'block';
+            infoSubtotal.style.display = 'flex';
         } else {
             infoSubtotal.style.display = 'none';
         }
