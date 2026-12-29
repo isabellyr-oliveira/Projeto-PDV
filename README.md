@@ -6,21 +6,6 @@ Sistema web completo desenvolvido para modernizar o controle de vendas, estoque 
 
 ---
 
-## 📸 Telas do Sistema
-
-### Dashboard Gerencial
-![Dashboard Gerencial](docs/screenshots/dashboard.png)
-
-### Frente de Caixa (PDV)
-![Frente de Caixa (PDV)](docs/screenshots/pdv.png)
-
-### Gestão de Produtos
-![Gestão de Produtos](docs/screenshots/produtos.png)
-
-### Gestão de Clientes
-![Gestão de Clientes](docs/screenshots/clientes.png)
-
----
 
 ## ✨ Principais Funcionalidades
 
