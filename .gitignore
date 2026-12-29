@@ -1,6 +1,21 @@
 # Python
 __pycache__/
+*.py[cod]
+*$py.class
 
+# Ambiente virtual
+venv/
+.venv/
+env/
 
+# Variáveis de ambiente e segredos
+.env
+
+# Banco de dados local
 banco.db
+*.sqlite3
 
+# IDEs / Sistema
+.vscode/
+.idea/
+.DS_Store
