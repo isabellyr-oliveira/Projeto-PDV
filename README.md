@@ -4,21 +4,6 @@
 
 Sistema web completo desenvolvido para modernizar o controle de vendas, estoque e gestão financeira da Associação de Pais e Mestres (AAPM), unindo uma frente de caixa ágil a um dashboard gerencial em tempo real.
 
----
-
-## 📸 Telas do Sistema
-
-### Dashboard Gerencial
-![Dashboard Gerencial](docs/screenshots/dashboard.png)
-
-### Frente de Caixa (PDV)
-![Frente de Caixa (PDV)](docs/screenshots/pdv.png)
-
-### Gestão de Produtos
-![Gestão de Produtos](docs/screenshots/produtos.png)
-
-### Gestão de Clientes
-![Gestão de Clientes](docs/screenshots/clientes.png)
 
 ---
 
